@@ -103,8 +103,39 @@ nav {
   background-color: var(--text-dark);
 }
 
+/* ==================== NAV LOGO ==================== */
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .nav__logo img {
-  max-width: 90px;
+  height: 55px;           /* Reduced size */
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-family: var(--header-font);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--accent);           /* Gold color */
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .nav__logo img {
+    height: 48px;
+  }
+  
+  .logo-text {
+    font-size: 1.45rem;
+  }
 }
 
 .nav__menu__btn {
@@ -800,12 +831,12 @@ nav {
 }
 
 /* Blurred Logo as Full Background in About Section */
+/* About Section Background */
 .about__container {
   position: relative;
   overflow: hidden;
 }
 
-/* Full background logo */
 .about__container::before {
   content: "";
   position: absolute;
@@ -813,16 +844,16 @@ nav {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("assets/birthdays.jpg");
-  background-size: cover;           /* Fills the whole section */
+  background-image: url("assets/background2.jpg");   /* Change filename here */
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.10;                    /* Subtle but visible */
-  filter: blur(0);                /* Light blur */
+  opacity: 0.35;           /* Increased a bit for better visibility */
+  filter: blur(2px);       /* Soft blur for elegance */
   z-index: 0;
 }
 
-/* Keep text readable on top */
+/* Ensure text stays readable */
 .about__container h2,
 .about__container p {
   position: relative;
